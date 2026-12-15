@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كاشي | مولّد رموز التفعيل</title>
+  <style>
+    :root {font: 15px "Segoe UI", Tahoma, sans-serif; color: #173c2a; background: #f2f7f3}
+    body {margin: 0; padding: 22px; min-height: calc(100vh - 44px); display: grid; align-items: center}
+    form {display: grid; gap: 14px; box-sizing: border-box; width: 100%; max-width: 510px; margin-inline: auto;
+      padding: 21px; background: white; border: 1px solid #d7e5dc; border-top: 4px solid #2e7d32; border-radius: 13px}
+    label {display: grid; gap: 6px; font-weight: 650}
+    input, textarea, button {box-sizing: border-box; font: inherit; border-radius: 8px; padding: 9px 11px}
+    input, textarea {width: 100%; border: 1px solid #b8cec0; color: #153928; background: #fff}
+    input[dir=ltr], textarea[dir=ltr] {font-family: Consolas, monospace}
+    textarea {resize: vertical; min-height: 68px; background: #f6faf7; overflow-wrap: anywhere}
+    textarea[aria-invalid=true] {color: #9c2525; border-color: #d99a9a}
+    button {font-weight: 650; min-height: 38px; border: 1px solid #2e713a; color: #215429; background: white; cursor: pointer}
+    button[type=submit] {background: #2e7d32; color: white}
+    button:disabled {opacity: .5; cursor: default}
+    :focus-visible {outline: 3px solid #67a97d; outline-offset: 2px}
+  </style>
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <form>
+    <label>معرّف الجهاز
+      <input id="device" dir="ltr" placeholder="CS1-…" maxlength="80" required spellcheck="false" autocomplete="off" autofocus>
+    </label>
+    <button id="generate" type="submit">إنشاء رمز التفعيل</button>
+    <label>رمز التفعيل
+      <textarea id="code" dir="ltr" rows="3" readonly spellcheck="false" aria-live="polite"></textarea>
+    </label>
+    <button id="copy" type="button" disabled>نسخ رمز التفعيل</button>
+  </form>
+</body>
+</html>

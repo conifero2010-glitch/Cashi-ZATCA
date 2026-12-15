@@ -1,0 +1,39 @@
+# Cashi POS 1.1.0 operator and release guide
+
+Phase 6 derives from verified Phase 5 commit `042ca17ce5cf4cdf14949953040ef58b5c155d8c`. Preserve the Phase 5 installer and its matching backup as a rollback pair. The separate older project also labeled 1.1.0 is a different release line. Identify the builds by commit, filename and checksum.
+
+## Menu import and prices
+
+In manager settings, open **Menu management**. Download a sample template or export the restaurant menu. JSON uses UTF-8, schema 1 and SAR. Excel uses `Menu`, `salesChannels`, `categories`, `products` and `Prices`. Keep IDs and barcodes as text. Enter a numeric amount for each product, variant or modifier and channel. For scope `product`, leave Option ID empty. For `variant` or `modifier`, use the existing option ID. The core worksheets hold bilingual names and JSON properties. Long properties can continue in `properties2` and later columns. The sample shows the complete pricing and catalog structure.
+
+Use stable product IDs for matching. Duplicate external IDs, SKUs and barcodes are conflicts. The modes add, update, merge or archive omitted active records. Replace requires typing `REPLACE`. Close shifts and resolve held orders before applying. A preview is bound to the current database revision. Cashi backs up the database and commits the catalog atomically.
+
+Sizes use complete variant prices. Modifiers add to the price. Each group enforces its selection limits. Missing strict-channel prices prevent checkout. An explicit fallback can use the base price or product markup. For variants and modifiers the Base rule can use the corresponding in-store price. Legacy fallback preserves compatibility with existing Phase 5 channels. Tax-exclusive prices have VAT added before payment. Finalized lines keep price, tax and option snapshots.
+
+Import keeps stock quantities, existing stock-tracking behavior, movements, recipes, customers, transactions and settings. Recipe and inventory IDs must map to existing destination relationships. Supported local images up to 512 KiB export embedded. Unsupported/oversize images and external URLs are omitted with a JSON warning. Import checks data URLs and the PNG, JPEG or WebP format signature. History metadata and application-specific custom fields outside the schema are not portable menu fields. Use a database backup for a whole-restaurant move.
+
+## Offline activation and owner keys
+
+Run both owner tools under the same Windows account as the existing Key Generator. **Cashi Key Generator** only issues and copies activation codes. Use **Cashi Owner Maintenance** for encrypted backups, key recovery, public trust export and update signing. On a new owner installation with no keys, choose **Initialize and save encrypted backup** and use a strong passphrase. Store the encrypted file on protected removable media, with a second copy and separate passphrase custody. Maintenance uses the original Key Generator's signing profile, even though its own window data is separate. The keys remain protected by Windows DPAPI. The encrypted backup uses AES-256-GCM and a scrypt-derived key. On a replacement owner workstation, recover the existing keys before issuing codes. Maintenance refuses to overwrite an existing key set.
+
+Export `Cashi-release-trust.public.json`. Set `CASHI_PUBLIC_TRUST_FILE` to its absolute path and run `npm run electron:build` from a clean checkout. Keep the GitHub URL empty for an offline pilot until distribution is approved. The supplied verification installer has unconfigured release trust. It can run an isolated/demo profile. Commercial activation and release downloads require an owner-provisioned build.
+
+The customer sends only the CS1 device ID shown by Cashi. Enter it in Cashi Key Generator, generate the code and copy it. The code binds to the device and has no expiry. The generator reads prior issuance records to preserve existing codes and leaves the history untouched. Normal updates and reinstalls under the same Windows account and device identity preserve the activation file. Replacing Windows, changing accounts or certain hardware changes may require activation recovery or reissue. Offline licenses cannot be remotely revoked. Issuing a code for a replacement device leaves the old device active. Loss of the activation key prevents new issuance for existing builds. Loss of the update key prevents those builds from accepting future releases. Preserve backups. A separately trusted manual upgrade is required for a lost-key rotation.
+
+## Update publication
+
+Use a separate clean public GitHub Releases repository for binaries. The manifest URL is `https://github.com/OWNER/REPO/releases/latest/download/cashi-update.signed`. Keep Cashi's historical Git history and backups private. Build with the public trust file, and use **Choose installer and sign manifest** in Cashi Owner Maintenance on the exact versioned EXE. Publish that EXE and `cashi-update.signed` under a matching `v1.2.0`-style tag only with owner approval. Apply any Authenticode signature before generating the manifest.
+
+Cashi verifies the Ed25519 manifest, then the signed length and SHA-256 of the complete installer before staging and launching it. When a previous installer is cached, it can reuse matching signed 1 MiB blocks and fetch changed ranges. Failed ranging falls back to a complete, independently checked download. Interrupted partial downloads are discarded. An administrator may install only with shifts closed, held orders cleared, reconciliation settled, and the terminal queue readable and empty. Cashi takes a verified backup first. Live MongoDB installations require coordinated operator maintenance.
+
+## Migration and recovery
+
+Before upgrading a till, close the shift, sync queued invoices, stop all writers, verify the Phase 5 rollback installer, and save a restorable copy of the complete profile. Include images, printer configuration and any activation file. Backups contain private restaurant records and may contain credentials. Store them on access-controlled media. Use the approved service snapshot procedure for MongoDB. Rehearse fresh install, in-place upgrade, restart and uninstall on a disposable copy. Compare balances, tenders, receipts, customer counts and Z-reports before reopening.
+
+An existing unactivated installation can log in, read historical records, back up and close a shift. Activate before opening a new one. The local administrator can create, verify, download and restore snapshots, select a local directory and configure daily retention. Restore requires a safe maintenance state, validates schema/integrity, and takes a recovery snapshot first. Restoring data onto another computer does not activate it. Use a complete profile snapshot for images and printer configuration. For rollback, retain post-upgrade records separately, restore the rehearsed prior binary/data pair and reconcile intervening transactions.
+
+## Demo, diagnostics and acceptance
+
+Choose **Open demo** on the activation screen or use the unpacked application with `--demo`. The fictional manager PIN is `6482`. The DEMO banner identifies separate synthetic storage. Live cloud, MongoDB, real payment terminal and physical printing/drawer operations are unavailable. Reset only touches the demo profile. Manager settings export a sanitized diagnostics report. Hardware tests require an activated local session and manager authorization.
+
+Verify both Windows GUIs, device activation and reinstall behavior on disposable devices. Rehearse full cashier workflows, physical printing/drawer and terminal settlement, installer lifecycle, signed update and restart, backup restore, live backends where used and power-loss recovery. The supplied Windows binaries are unsigned. Keep Windows security protections enabled and preserve Phase 5 until acceptance.

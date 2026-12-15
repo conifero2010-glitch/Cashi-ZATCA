@@ -1,0 +1,37 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Cashi POS menu v1",
+  "type":"object",
+  "required":["schemaVersion","currency","salesChannels","categories","products"],
+  "properties":{
+    "schemaVersion":{"const":1},
+    "currency":{"const":"SAR"},
+    "salesChannels":{"type":"array","maxItems":100,"items":{"allOf":[{"$ref":"#/$defs/named"},{"properties":{"orderType":{"enum":["dine_in","takeaway","delivery"]},"fallback":{"enum":["none","base","markup","legacy"]},"isActive":{"type":"boolean"},"defaultMarkupPercent":{"$ref":"#/$defs/amount"}}}]}},
+    "categories":{"type":"array","maxItems":2000,"items":{"allOf":[{"$ref":"#/$defs/named"},{"properties":{"parentId":{"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},"isActive":{"type":"boolean"},"sortOrder":{"$ref":"#/$defs/sort"}}}]}},
+    "products":{"type":"array","maxItems":2000,"items":{"$ref":"#/$defs/product"}}
+  },
+  "$defs":{
+    "id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"},
+    "sort":{"type":"integer","minimum":0},
+    "amount":{"type":"number","minimum":0,"maximum":1000000},
+    "named":{"type":"object","required":["id"],"anyOf":[{"required":["nameAr"],"properties":{"nameAr":{"minLength":1}}},{"required":["nameEn"],"properties":{"nameEn":{"minLength":1}}}],"properties":{"id":{"$ref":"#/$defs/id"},"nameAr":{"type":"string","maxLength":160},"nameEn":{"type":"string","maxLength":160}}},
+    "prices":{"type":"object","propertyNames":{"$ref":"#/$defs/id"},"additionalProperties":{"$ref":"#/$defs/amount"}},
+    "option":{"allOf":[{"$ref":"#/$defs/named"},{"properties":{"prices":{"$ref":"#/$defs/prices"}}}]},
+    "product":{"allOf":[{"$ref":"#/$defs/named"},{"properties":{
+      "categoryId":{"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},
+      "sku":{"type":"string","maxLength":80},"barcode":{"type":"string","maxLength":100},"externalId":{"type":"string","maxLength":100},
+      "descriptionAr":{"type":"string","maxLength":2000},"descriptionEn":{"type":"string","maxLength":2000},
+      "image":{"type":["string","null"],"pattern":"^data:image/(png|jpeg|webp);base64,","maxLength":705000},
+      "price":{"$ref":"#/$defs/amount"},"deliveryPrice":{"anyOf":[{"$ref":"#/$defs/amount"},{"type":"null"}]},"cost":{"$ref":"#/$defs/amount"},
+      "prices":{"$ref":"#/$defs/prices"},"taxRate":{"type":["number","null"],"minimum":0,"maximum":100},"taxInclusive":{"type":"boolean"},
+      "isActive":{"type":"boolean"},"trackInventory":{"type":"boolean"},"sortOrder":{"$ref":"#/$defs/sort"},
+      "availability":{"type":"object","propertyNames":{"$ref":"#/$defs/id"},"additionalProperties":{"type":"boolean"}},
+      "recipeId":{"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},"inventoryIds":{"type":"array","maxItems":100,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
+      "variants":{"type":"array","maxItems":50,"items":{"$ref":"#/$defs/option"}},
+      "modifierGroups":{"type":"array","maxItems":50,"items":{"allOf":[{"$ref":"#/$defs/named"},{"required":["min","max","options"],"properties":{
+        "min":{"type":"integer","minimum":0,"maximum":50},"max":{"type":"integer","minimum":0,"maximum":50},
+        "options":{"type":"array","maxItems":50,"items":{"$ref":"#/$defs/option"}}
+      }}]}}
+    }}]}
+  }
+}

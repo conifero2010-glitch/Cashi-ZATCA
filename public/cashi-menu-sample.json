@@ -1,0 +1,42 @@
+{
+  "$schema": "./cashi-menu-v1.schema.json",
+  "schemaVersion": 1,
+  "currency": "SAR",
+  "salesChannels": [
+    {"id":"in-store","nameAr":"داخل المطعم","nameEn":"Dine-in","orderType":"dine_in","fallback":"none"},
+    {"id":"takeaway","nameAr":"استلام","nameEn":"Takeaway","orderType":"takeaway","fallback":"none"},
+    {"id":"direct-delivery","nameAr":"التوصيل المباشر","nameEn":"Direct delivery","orderType":"delivery","fallback":"none"},
+    {"id":"hungerstation","nameAr":"هنقرستيشن","nameEn":"HungerStation","orderType":"delivery","fallback":"none"},
+    {"id":"jahez","nameAr":"جاهز","nameEn":"Jahez","orderType":"delivery","fallback":"none"},
+    {"id":"mrsool","nameAr":"مرسول","nameEn":"Mrsool","orderType":"delivery","fallback":"none"},
+    {"id":"keeta","nameAr":"كيتا","nameEn":"Keeta","orderType":"delivery","fallback":"none"},
+    {"id":"toyou","nameAr":"تويو","nameEn":"ToYou","orderType":"delivery","fallback":"none"},
+    {"id":"the-chefz","nameAr":"ذا شفز","nameEn":"The Chefz","orderType":"delivery","fallback":"none"}
+  ],
+  "categories": [
+    {"id":"meals","nameAr":"وجبات","nameEn":"Meals","sortOrder":1},
+    {"id":"burgers","nameAr":"برجر","nameEn":"Burgers","parentId":"meals","sortOrder":2}
+  ],
+  "products": [
+    {
+      "id":"sample-burger","externalId":"SAMPLE-01","sku":"BRG-01","barcode":"0000000000001",
+      "nameAr":"برجر دجاج تجريبي","nameEn":"Sample chicken burger","categoryId":"burgers",
+      "descriptionAr":"مثال تجريبي للأسعار والخيارات","descriptionEn":"Example with independent size and topping prices",
+      "price":20,"cost":9,"taxRate":15,"taxInclusive":true,"isActive":true,"trackInventory":false,"sortOrder":1,
+      "prices":{"in-store":20,"takeaway":20,"direct-delivery":22,"hungerstation":25,"jahez":24,"mrsool":26,"keeta":23,"toyou":25,"the-chefz":26},
+      "availability":{"in-store":true,"mrsool":true},
+      "variants":[
+        {"id":"regular","nameAr":"عادي","nameEn":"Regular","prices":{"in-store":20,"takeaway":20,"direct-delivery":22,"hungerstation":25,"jahez":24,"mrsool":26,"keeta":23,"toyou":25,"the-chefz":26}},
+        {"id":"large","nameAr":"كبير","nameEn":"Large","prices":{"in-store":25,"takeaway":26,"direct-delivery":28,"hungerstation":31,"jahez":29,"mrsool":33,"keeta":28,"toyou":31,"the-chefz":32}}
+      ],
+      "modifierGroups":[
+        {"id":"bread","nameAr":"الخبز","nameEn":"Bread","min":1,"max":1,"options":[
+          {"id":"standard-bun","nameAr":"خبز عادي","nameEn":"Standard bun","prices":{"in-store":0,"takeaway":0,"direct-delivery":0,"hungerstation":0,"jahez":0,"mrsool":0,"keeta":0,"toyou":0,"the-chefz":0}}
+        ]},
+        {"id":"toppings","nameAr":"الإضافات","nameEn":"Toppings","min":0,"max":1,"options":[
+          {"id":"cheese","nameAr":"جبنة إضافية","nameEn":"Extra cheese","prices":{"in-store":2,"takeaway":2,"direct-delivery":2.5,"hungerstation":3,"jahez":2.75,"mrsool":3.5,"keeta":2.25,"toyou":3,"the-chefz":3.5}}
+        ]}
+      ]
+    }
+  ]
+}

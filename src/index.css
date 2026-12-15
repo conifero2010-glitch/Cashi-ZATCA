@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap');
+@import "tailwindcss";
+
+@theme static {
+  --font-sans: "Cairo", "Tajawal", "Segoe UI", Tahoma, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-primary: #334155;
+  --color-brand-secondary: #64748B;
+  --color-brand-dark: #29374A;
+  --color-brand-ink: #334155;
+  --color-brand-focus: #526782;
+  --color-brand-accent: #C49A6C;
+  --color-brand-accent-hover: #D0AA80;
+  --color-brand-on-accent: #1E293B;
+  --color-brand-accent-text: #795A39;
+  --color-brand-surface: #E8EEF5;
+  --color-brand-bg: #F1F5F9;
+  --color-brand-card: #FFFFFF;
+  --color-brand-text: #1E293B;
+  --color-brand-text-muted: #64748B;
+  --color-brand-border: #E2E8F0;
+  --color-brand-chart-primary: #334155;
+  --color-brand-chart-alt: #577A79;
+  --color-brand-chart-deep: #65769F;
+  --color-brand-chart-muted: #756D83;
+  
+  --color-table-free: #22C55E;
+  --color-table-merged: #3B82F6;
+  --color-table-occupied: #F97316;
+  --color-table-reserved: #EF4444;
+}
+
+:root {
+  color-scheme: light;
+  --color-stone-50: #F8FAFC;
+  --color-stone-100: var(--color-brand-bg);
+  --color-stone-200: var(--color-brand-border);
+  --color-stone-300: #CBD5E1;
+  --color-stone-400: #596B81;
+  --color-stone-500: #55677E;
+  --color-stone-600: #475569;
+  --color-stone-700: var(--color-brand-primary);
+  --color-stone-800: #1E293B;
+  --color-stone-900: #172235;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-text);
+  direction: rtl;
+  line-height: 1.6;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  user-select: none; /* Ideal for POS/touch terminals */
+}
+
+#root {
+  height: 100%;
+}
+
+/* These routes own their scroll area inside the fixed-height POS shell. */
+.pos-scroll-screen {
+  flex: 1 1 0%;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scroll-padding-top: 1rem;
+  scroll-padding-bottom: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pos-scroll-screen > * {
+  margin-top: auto;
+  margin-bottom: auto;
+  flex-shrink: 0;
+}
+
+.pos-scroll-dialog {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scroll-padding-top: 1rem;
+  scroll-padding-bottom: 3.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.pos-scroll-dialog > * {
+  margin-top: auto;
+  margin-bottom: auto;
+  flex-shrink: 0;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@media screen {
+  :where(button, select, input, a):focus-visible { outline: 2px solid var(--color-brand-focus); outline-offset: 2px; }
+  :where(button, [role="button"]) { touch-action: manipulation; }
+  .cashi-touch-action { min-height: 44px; }
+}
+
+.thermal-preview { background: white; color: black; color-scheme: light; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

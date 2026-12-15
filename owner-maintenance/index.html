@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>كاشي | صيانة مفاتيح المالك</title>
+  <style>
+    body{font:15px "Segoe UI",Tahoma,sans-serif;color:#203b2b;background:#f2f7f3;margin:0}
+    header,main{padding:16px 22px}header{background:#205e3a;color:white}
+    h1,h2{margin:0 0 8px}h1{font-size:22px}h2{font-size:17px}
+    section{background:white;margin-bottom:12px;border:1px solid #d9e7dd;border-radius:10px;padding:13px}
+    label{display:grid;gap:4px;margin:6px 0}input,textarea{box-sizing:border-box;width:100%;border:1px solid #a8b9ac;border-radius:6px;padding:7px;font:inherit}
+    button{border:1px solid #2b6949;background:white;color:#234d35;padding:7px 10px;border-radius:6px;margin:4px 0 2px 5px;font:inherit;cursor:pointer}
+    button:disabled{opacity:.5;cursor:default}p{min-height:20px;margin:0 0 8px}
+  </style>
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <header><h1>صيانة مفاتيح كاشي</h1><div>أداة المالك · تعمل دون اتصال</div></header>
+  <main>
+    <p id="status" role="status"></p>
+    <section>
+      <h2>مفاتيح التوقيع والنسخ المشفّرة</h2>
+      <label>عبارة مرور النسخة المشفّرة
+        <input id="pass" type="password" minlength="16" placeholder="١٦ حرفاً على الأقل" autocomplete="new-password">
+      </label>
+      <button data-action="initialize">تهيئة مفاتيح وحفظ نسخة مشفّرة</button>
+      <button data-action="recover">استعادة المفاتيح الحالية</button>
+      <button data-action="backup">حفظ نسخة مشفّرة</button>
+    </section>
+    <section id="releases" hidden>
+      <h2>الثقة العامة وتوقيع التحديثات</h2>
+      <label>رابط بيان التحديث العام في GitHub Releases
+        <input id="url" dir="ltr" placeholder="https://github.com/OWNER/REPO/releases/latest/download/cashi-update.signed">
+      </label>
+      <button id="export-trust">تصدير ملف الثقة العام</button>
+      <button id="copy-trust">نسخ JSON العام</button>
+      <p id="trust-status" role="status"></p>
+      <label>ملاحظات الإصدار <textarea id="notes" maxlength="12000" rows="3"></textarea></label>
+      <button data-action="sign-update">اختيار المثبّت وتوقيع البيان</button>
+    </section>
+  </main>
+</body>
+</html>

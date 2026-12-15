@@ -1,0 +1,17 @@
+{
+  "name": "cashi-key-generator",
+  "productName": "Cashi Key Generator",
+  "version": "1.1.0",
+  "private": true,
+  "main": "dist/main.cjs",
+  "description": "Offline device activation for Cashi POS",
+  "build": {
+    "appId": "com.cashi.owner.keys",
+    "files": ["dist/main.cjs", "preload.cjs", "renderer.js", "index.html"],
+    "extraResources": [{ "from": "../assets/icon.png", "to": "icon.png" }],
+    "win": {
+      "target": "portable",
+      "artifactName": "Cashi-Key-Generator.exe"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "cashi-owner-maintenance",
+  "productName": "Cashi Owner Maintenance",
+  "version": "1.1.0",
+  "private": true,
+  "main": "dist/main.cjs",
+  "description": "Offline signing-key maintenance for the Cashi POS owner",
+  "build": {
+    "appId": "com.cashi.owner.maintenance",
+    "files": ["dist/main.cjs", "preload.cjs", "renderer.js", "index.html"],
+    "extraResources": [{ "from": "../assets/icon.png", "to": "icon.png" }],
+    "win": { "target": "portable", "artifactName": "Cashi-Owner-Maintenance.exe" }
+  }
+}

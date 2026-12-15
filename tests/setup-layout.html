@@ -1,0 +1,62 @@
+<!doctype html><meta charset="utf-8"><title>Cashi setup layout regression</title>
+<pre id="result">Testing the production renderer…</pre><iframe title="Setup viewport" style="border:0"></iframe>
+<script type="module">
+const frame = document.querySelector("iframe");
+const rows = [];
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+function check(condition, message) { if (!condition) throw Error(message); }
+async function waitFor(read) {
+  for (let i = 0; i < 150; i++) { const value = read(); if (value) return value; await pause(80); }
+  throw Error("Timed out waiting for the rendered screen");
+}
+function usable(doc, node) {
+  const r = node.getBoundingClientRect();
+  return r.width > 0 && r.height > 0 && r.top >= -1 && r.bottom <= frame.clientHeight + 1 &&
+    node.contains(doc.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+}
+function fill(node, value) {
+  const win = frame.contentWindow;
+  Object.getOwnPropertyDescriptor(win.HTMLInputElement.prototype, "value").set.call(node, value);
+  node.dispatchEvent(new win.Event("input", { bubbles: true }));
+}
+async function scenario(width, height) {
+  frame.width = width; frame.height = height;
+  frame.src = "/?viewport=" + width + "x" + height;
+  await new Promise(resolve => frame.onload = resolve);
+  const doc = frame.contentDocument;
+  const main = await waitFor(() => doc.querySelector("main"));
+  check(getComputedStyle(main).direction === "rtl", "RTL lost");
+  const button = text => [...main.querySelectorAll("button")].find(b => b.textContent.trim() === text);
+  for (let step = 0; step < 4; step++) {
+    await waitFor(() => main.scrollTop === 0);
+    check(main.getBoundingClientRect().bottom <= height + 1, "Scroll area extends below viewport");
+    check(main.scrollWidth <= main.clientWidth + 1, "Horizontal overflow in step " + step);
+    if (step === 0) fill(main.querySelector("input"), "اختبار");
+    if (step === 3) {
+      const upload = [...main.querySelectorAll("button")].find(b => b.textContent.includes("لرفع الشعار"));
+      check(upload && upload.tabIndex >= 0, "Logo upload missing from keyboard navigation");
+      for (const input of main.querySelectorAll("input:not([type=file]), textarea")) {
+        input.focus(); check(usable(doc, input), "Focused field clipped in final step");
+      }
+    }
+    const next = button(step === 3 ? "ابدأ استخدام كاشي" : "التالي");
+    check(next && !next.disabled && next.tabIndex >= 0, "Missing enabled keyboard action");
+    main.scrollTop = main.scrollHeight;
+    if (main.scrollHeight > main.clientHeight + 1) check(main.scrollTop > 0, "Cannot scroll oversized step");
+    check(usable(doc, next) && usable(doc, button("السابق")), "Navigation clipped at bottom");
+    main.scrollTop = 0;
+    next.focus(); check(doc.activeElement === next && usable(doc, next), "Focused action unreachable");
+    next.click(); await pause(100);
+    rows.push({width,height,step:step+1});
+  }
+  await waitFor(() => doc.body.innerText.includes("تسجيل الدخول للمحطة"));
+}
+try {
+  for (const [w,h] of [[1920,1080],[1600,900],[1536,864],[1366,768],[1280,720],[1093,614],[1067,600],[1024,576],[911,512],[853,480],[640,360],[320,480]]) await scenario(w,h);
+  result.textContent = "PASS: " + rows.length + " step/viewport combinations";
+  await fetch("/layout-result",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:"PASS",rows})});
+} catch (error) {
+  result.textContent = "FAIL: " + error;
+  await fetch("/layout-result",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:"FAIL",rows,error:String(error)})});
+}
+</script>

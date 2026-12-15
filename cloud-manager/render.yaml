@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: cashi-cloud-manager
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: CASHI_BRANCH_ID
+        sync: false
+      - key: CASHI_CLOUD_SYNC_TOKEN
+        sync: false
+      - key: CASHI_CLOUD_SESSION_SECRET
+        sync: false
+      - key: CASHI_CLOUD_MANAGER_PIN
+        sync: false
